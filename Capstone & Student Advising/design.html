@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapstoneHub — Academic & Capstone Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon">✦</span>
+          <span class="brand-name">CapstoneHub</span>
+        </div>
+        <button class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">⊞</span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="capstone">
+          <span class="nav-icon">◈</span>
+          <span>My Capstone</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon">▤</span>
+          <span>Academic Progress</span>
+        </button>
+        <button class="nav-item" data-view="appointments">
+          <span class="nav-icon">◫</span>
+          <span>Appointments</span>
+        </button>
+        <button class="nav-item" data-view="messages">
+          <span class="nav-icon">✉</span>
+          <span>Messages</span>
+          <span class="nav-badge" id="msgBadge">2</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Overview</h1>
+            <p class="page-subtitle">Fall 2026 • Senior Capstone & Academic Advising</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="term-pill">Fall 2026</span>
+          <div class="user-profile" title="Student Profile">
+            <div class="avatar avatar-teal">AM</div>
+            <div class="user-meta">
+              <span class="user-name">Alex Morgan</span>
+              <span class="user-role">B.S. Computer Science</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <main class="content-area view-section active" id="view-overview">
+        <!-- Top Stat Row -->
+        <section class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-label">NEXT ADVISING</div>
+            <div class="stat-value">Oct 24</div>
+            <div class="stat-sub">Fri • 10:30 – 11:00 AM</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">CAPSTONE STAGE</div>
+            <div class="stat-value accent-text">Prototype Dev</div>
+            <div class="stat-sub">Phase 3 of 4 • In Progress</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-label">DEGREE CREDITS</div>
+            <div class="stat-value">108 / 120</div>
+            <div class="stat-sub">90% Completed • On Track</div>
+          </div>
+        </section>
+
+        <!-- Capstone Milestone Timeline Card -->
+        <section class="card timeline-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">Capstone Project Milestones</h2>
+              <p class="card-desc">Track your deliverable checkpoints from proposal to final defense</p>
+            </div>
+            <span class="status-pill status-active">Active Term</span>
+          </div>
+
+          <div class="timeline-track">
+            <!-- Step 1 -->
+            <div class="milestone-step completed" data-step="0">
+              <div class="step-marker">✓</div>
+              <div class="step-content">
+                <span class="step-date">Sep 12</span>
+                <h3 class="step-title">Proposal Approval</h3>
+                <span class="step-tag">Completed</span>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="milestone-step completed" data-step="1">
+              <div class="step-marker">✓</div>
+              <div class="step-content">
+                <span class="step-date">Oct 15</span>
+                <h3 class="step-title">Research & Discovery</h3>
+                <span class="step-tag">Completed</span>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="milestone-step current" data-step="2">
+              <div class="step-marker">●</div>
+              <div class="step-content">
+                <span class="step-date">Nov 23</span>
+                <h3 class="step-title">Prototype Development</h3>
+                <span class="step-tag in-progress">In Progress</span>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="milestone-step upcoming" data-step="3">
+              <div class="step-marker">○</div>
+              <div class="step-content">
+                <span class="step-date">Dec 14</span>
+                <h3 class="step-title">Final Presentation</h3>
+                <span class="step-tag">Upcoming</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom 2-Column Grid -->
+        <section class="bottom-grid">
+          <!-- Advising Session Card -->
+          <div class="card advising-card">
+            <div class="card-header-row">
+              <span class="eyebrow">ADVISING SESSION</span>
+              <span class="status-pill status-confirmed">Confirmed</span>
+            </div>
+
+            <h2 class="card-title large">Degree progress check-in</h2>
+
+            <div class="advisor-row">
+              <div class="avatar avatar-coral">MR</div>
+              <div>
+                <div class="advisor-name">Dr. Maya Rivera</div>
+                <div class="advisor-role">Academic Advisor</div>
+              </div>
+            </div>
+
+            <div class="session-details">
+              <div class="detail-item">
+                <span class="detail-icon">📅</span>
+                <span>Fri, Oct 24</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon">🕒</span>
+                <span>10:30 – 11:00 AM</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon">📍</span>
+                <span>Room 304B / Zoom</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-primary" id="viewAppointmentBtn">View appointment</button>
+              <button class="btn btn-secondary" id="rescheduleBtn">Reschedule</button>
+            </div>
+          </div>
+
+          <!-- Action Items / Deliverables Card -->
+          <div class="card tasks-card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">DELIVERABLES</span>
+                <h2 class="card-title">Upcoming Checkpoints</h2>
+              </div>
+              <span class="task-counter" id="taskCounter">2 of 4 done</span>
+            </div>
+
+            <ul class="task-list" id="taskList">
+              <li class="task-item done">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" checked />
+                  <span>Submit IRB & faculty proposal sign-off</span>
+                </label>
+                <span class="task-due">Sep 12</span>
+              </li>
+              <li class="task-item done">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" checked />
+                  <span>Literature review & user interview synthesis</span>
+                </label>
+                <span class="task-due">Oct 15</span>
+              </li>
+              <li class="task-item">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" />
+                  <span>Interactive MVP demo & usability test report</span>
+                </label>
+                <span class="task-due">Nov 23</span>
+              </li>
+              <li class="task-item">
+                <label class="checkbox-wrap">
+                  <input type="checkbox" />
+                  <span>Final slide deck & GitHub repository archive</span>
+                </label>
+                <span class="task-due">Dec 14</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW 2: MY CAPSTONE -->
+      <main class="content-area view-section" id="view-capstone">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow">CAPSTONE PROJECT</span>
+              <h2 class="card-title large">Adaptive Campus Transit & Accessibility Router</h2>
+            </div>
+            <span class="status-pill status-active">Phase 3: Prototype</span>
+          </div>
+          <p class="card-desc">
+            Designing a real-time accessible route planner for students with mobility needs using campus shuttle telemetry and sidewalk incline mapping.
+          </p>
+          <div class="progress-block">
+            <div class="progress-header">
+              <span>Overall Milestone Completion</span>
+              <span>65%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 3: ACADEMIC PROGRESS -->
+      <main class="content-area view-section" id="view-progress">
+        <div class="card">
+          <span class="eyebrow">DEGREE AUDIT</span>
+          <h2 class="card-title large">Graduation Requirements (108 / 120 Credits)</h2>
+          <div class="audit-grid">
+            <div class="audit-item">
+              <strong>Core Computer Science</strong>
+              <span>48 / 48 Credits • Complete</span>
+            </div>
+            <div class="audit-item">
+              <strong>Senior Capstone Sequence</strong>
+              <span>4 / 8 Credits • In Progress</span>
+            </div>
+            <div class="audit-item">
+              <strong>Technical Electives</strong>
+              <span>32 / 36 Credits • 1 Course Remaining</span>
+            </div>
+            <div class="audit-item">
+              <strong>General Education</strong>
+              <span>24 / 28 Credits • 1 Course Remaining</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 4: APPOINTMENTS -->
+      <main class="content-area view-section" id="view-appointments">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow">SCHEDULE</span>
+              <h2 class="card-title large">Advising & Review Sessions</h2>
+            </div>
+            <button class="btn btn-primary" id="bookNewBtn">+ Book Session</button>
+          </div>
+          <div class="appointment-list" id="appointmentList">
+            <div class="appointment-row">
+              <div>
+                <strong>Degree progress check-in</strong>
+                <p class="card-desc">Dr. Maya Rivera • Fri, Oct 24 • 10:30 – 11:00 AM</p>
+              </div>
+              <span class="status-pill status-confirmed">Confirmed</span>
+            </div>
+            <div class="appointment-row">
+              <div>
+                <strong>Prototype Midpoint Critique</strong>
+                <p class="card-desc">Prof. Daniel Cho • Thu, Nov 12 • 2:00 – 2:30 PM</p>
+              </div>
+              <span class="status-pill status-active">Scheduled</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 5: MESSAGES -->
+      <main class="content-area view-section" id="view-messages">
+        <div class="card">
+          <span class="eyebrow">INBOX</span>
+          <h2 class="card-title large">Advisor & Faculty Messages</h2>
+          <div class="message-thread">
+            <div class="message-bubble">
+              <div class="msg-meta"><strong>Dr. Maya Rivera</strong> • Yesterday</div>
+              <p>Hi Alex! Looking forward to our degree progress check-in on Oct 24. Please bring your spring elective preferences.</p>
+            </div>
+            <div class="message-bubble">
+              <div class="msg-meta"><strong>Prof. Daniel Cho</strong> • Oct 16</div>
+              <p>Great work on the Research & Discovery milestone. Your user interview findings are approved to move into Prototype Development.</p>
+            </div>
+          </div>
+          <form class="reply-form" id="replyForm">
+            <input type="text" id="replyInput" placeholder="Write a message to Dr. Maya Rivera..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </main>
+
+      <!-- VIEW 6: SETTINGS -->
+      <main class="content-area view-section" id="view-settings">
+        <div class="card">
+          <span class="eyebrow">PREFERENCES</span>
+          <h2 class="card-title large">Portal & Notification Settings</h2>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span>Email reminders 24 hours before advising sessions</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="setting-row">
+              <span>Capstone milestone deadline alerts</span>
+              <input type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal for Appointment Details / Rescheduling -->
+  <div class="modal-backdrop" id="appointmentModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="card-header-row">
+        <h3 class="card-title">Degree progress check-in</h3>
+        <button class="close-modal-btn" id="closeModalBtn">✕</button>
+      </div>
+      <p class="card-desc"><strong>Advisor:</strong> Dr. Maya Rivera (Academic Advisor)</p>
+      <p class="card-desc"><strong>Date & Time:</strong> Fri, Oct 24 • 10:30 – 11:00 AM</p>
+      <p class="card-desc"><strong>Agenda:</strong> Review Fall 2026 capstone prototype progress and verify final 12 credits for Spring graduation.</p>
+      <div class="card-actions" style="margin-top: 1.25rem;">
+        <button class="btn btn-primary" id="confirmModalBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
